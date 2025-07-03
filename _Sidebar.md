@@ -6,8 +6,6 @@
 
 [[Migrating from Documents to DMSF]]
 
-[[Usage / In-Depth Documentation]]
-
 [[Specification]]
 
 [[Xapian tools and bindings]]

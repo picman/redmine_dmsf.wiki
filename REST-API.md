@@ -6,7 +6,7 @@ DMSF REST API is an interface to access DMSF data from other aplications.
 
 1. List of documents in a given folder or the root folder
 2. Get a document
-3. Upload a document into a given folder or the root folder
+3. Upload a document into a given folder, the root folder or attach it to an issue
 4. Create a new revision
 5. Entries operations
 5.1 Copy
@@ -175,7 +175,7 @@ The file itself as a binary stream
 
 ### 3. Upload a document into a given folder or the root folder
 
-#### Upload
+#### 3.1 Upload
 
 **iputs**: project id, file name and file
 
@@ -198,7 +198,7 @@ Response:
   <token>15817.c49f68ff81b552d315927df2e27df506</token>
 </upload>
 ```
-#### Commit
+#### 3.2 Commit it into a folder or the root folder
 
 **iputs**: token, file name, comment, description, [version], [folder_id]
 
@@ -249,6 +249,27 @@ Response:
     <name>cat.gif</name>
   </file>
 </dmsf_files>
+```
+#### 3.3 Attach it to an issue
+
+**iputs**: token, file name, comment, description, [version], [issue_id]
+
+**outputs**: file id or validation errors if any
+
+Query:
+
+`POST --data "@issue.xml" //projects/12/dmsf/commit.xml`
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<attachments>
+  <issue_id>61</issue_id>
+  <uploaded_file>
+    <name>cat.gif</name>
+    <title>cat</title>    
+    <token>15838.c49f68ff81b552d315927df2e27df506</token>
+  </uploaded_file>
+</attachments>
 ```
 ### 4. Create a new revision
 
